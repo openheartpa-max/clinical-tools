@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12324f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lactate Pathway">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
+<title>Lactate Pathway</title>
+<style>
+:root{--navy:#12324f;--blue:#276492;--green:#1e7048;--amber:#8b5b00;--red:#a82727;--bg:#f3f6f8;--line:#d5dfe7;--text:#172634;--muted:#5a6b7b}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);font-size:16px;line-height:1.4}.app{max-width:680px;margin:auto;padding:0 14px calc(28px + env(safe-area-inset-bottom))}header{background:var(--navy);color:white;margin:0 -14px 16px;padding:calc(16px + env(safe-area-inset-top)) 18px 17px}h1{font-size:23px;margin:0}.sub{font-size:13px;margin:4px 0 0;color:#d9e7f0}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;box-shadow:0 1px 3px rgba(17,38,55,.06)}h2{font-size:17px;color:var(--navy);margin:0 0 11px}.help{color:var(--muted);font-size:13px;margin:-4px 0 10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}.field input{width:100%;padding:11px;border:1px solid #bdcbd5;border-radius:8px;font-size:17px;color:var(--text);background:white}.item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid #edf1f4;font-weight:520}.item:first-of-type{border-top:0}.item input{margin:1px 0 0;width:22px;height:22px;min-width:22px;accent-color:var(--blue)}button{display:block;width:100%;margin:14px 0 0;padding:14px;border:0;border-radius:9px;background:var(--navy);color:white;font-size:17px;font-weight:750;cursor:pointer}.secondary{background:#e7edf2;color:#294458;margin-top:9px;font-size:14px;padding:10px}.result{display:none;border-left:6px solid var(--blue)}.result.visible{display:block}.red{border-left-color:var(--red)}.amber{border-left-color:var(--amber)}.green{border-left-color:var(--green)}.title{font-weight:800;font-size:19px;margin:3px 0 8px}.redtext{color:var(--red)}.ambertext{color:var(--amber)}.greentext{color:var(--green)}.bluetext{color:var(--blue)}p{margin:8px 0}ul{margin:8px 0;padding-left:21px}li{margin:7px 0}.note{font-size:12px;color:var(--muted);padding:4px 3px}@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="app">
+<header><h1>Post-Cardiac Surgery Lactate</h1><p class="sub">Bedside prompt — lactate is a signal, not an automatic fluid order.</p></header>
+<section class="card"><h2>Labs and trend</h2><div class="grid">
+<div class="field"><label for="lactate">Current lactate (mmol/L)</label><input id="lactate" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g., 3.2"></div>
+<div class="field"><label for="previous">Prior lactate (optional)</label><input id="previous" type="number" inputmode="decimal" step="0.1" min="0" placeholder="e.g., 2.4"></div>
+<div class="field"><label for="ph">Arterial pH (optional)</label><input id="ph" type="number" inputmode="decimal" step="0.01" min="6.8" max="7.8" placeholder="e.g., 7.28"></div>
+<div class="field"><label for="hemoglobin">Hemoglobin (optional)</label><input id="hemoglobin" type="number" inputmode="decimal" step="0.1" min="0" placeholder="g/dL"></div>
+</div></section>
+<section class="card"><h2>Perfusion / oxygen delivery</h2><p class="help">Check any that are present.</p>
+<label class="item"><input id="hypotension" type="checkbox">Hypotension or MAP below individualized goal</label>
+<label class="item"><input id="lowoutput" type="checkbox">Low CO/CI or echo evidence of low forward flow</label>
+<label class="item"><input id="malperfusion" type="checkbox">Cool/mottled, delayed refill, oliguria, or altered mentation</label>
+<label class="item"><input id="bleeding" type="checkbox">Active/significant bleeding or acute anemia concern</label>
+<label class="item"><input id="hypoxemia" type="checkbox">Significant hypoxemia</label>
+<label class="item"><input id="fluidresponsive" type="checkbox">Objective underfilling or fluid responsiveness</label>
+</section>
+<section class="card"><h2>Post-CPB / metabolic drivers</h2>
+<label class="item"><input id="epinephrine" type="checkbox">Epinephrine infusion or recent exposure</label>
+<label class="item"><input id="cpb" type="checkbox">Long/complex CPB or deep hypothermia</label>
+<label class="item"><input id="glucose" type="checkbox">Significant hyperglycemia</label>
+<label class="item"><input id="liver" type="checkbox">Liver dysfunction / impaired clearance</label>
+<label class="item"><input id="metabolic" type="checkbox">Drug/metabolic driver concern</label>
+</section>
+<section class="card"><h2>Escalation flags</h2>
+<label class="item"><input id="tamponade" type="checkbox">Tamponade / obstructive physiology concern</label>
+<label class="item"><input id="ischemia" type="checkbox">Regional ischemia concern (mesenteric, limb, graft/MI)</label>
+<label class="item"><input id="infection" type="checkbox">Sepsis/infection concern</label>
+<label class="item"><input id="declining" type="checkbox">Rapid decline or escalating support</label>
+<button id="evaluate" type="button">Evaluate lactate</button><button id="clear" type="button" class="secondary">Clear form</button>
+</section>
+<section id="output" class="card result" aria-live="polite"></section>
+<p class="note">This app supports—not replaces—clinical assessment, local protocols, hemodynamics/echo, and CT surgery–ICU attending judgment. Do not enter PHI. Escalate immediately for suspected hemorrhage, tamponade, ischemia, or deterioration.</p>
+</main>
+<script>
+(function(){
+function byId(id){return document.getElementById(id)}
+function checked(id){var e=byId(id);return e&&e.checked}
+function num(id){var x=byId(id).value.trim();return x===''?null:Number(x)}
+function any(ids){for(var i=0;i<ids.length;i++){if(checked(ids[i]))return true}return false}
+function render(title,color,summary,actions,extra){var o=byId('output');o.className='card result visible '+color;var html='<h2>Bedside interpretation</h2><div class="title '+color+'text">'+title+'</div>'+summary+'<h2>Focused next steps</h2><ul>';for(var i=0;i<actions.length;i++){html+='<li>'+actions[i]+'</li>'}html+='</ul>'+extra;o.innerHTML=html;setTimeout(function(){o.scrollIntoView({behavior:'smooth',block:'start'})},50)}
+function evaluate(){var lac=num('lactate'),prev=num('previous'),pH=num('ph'),hgb=num('hemoglobin');if(lac===null||isNaN(lac)){render('Enter a current lactate','red','<p>Enter a numeric lactate value, then select <b>Evaluate lactate</b>.</p>',[],'');return}var trend='No prior lactate entered.';if(prev!==null&&!isNaN(prev)){var delta=lac-prev;if(delta>0.2)trend='Trend: rising by '+delta.toFixed(1)+' mmol/L.';else if(delta<-0.2)trend='Trend: falling by '+Math.abs(delta).toFixed(1)+' mmol/L.';else trend='Trend: essentially unchanged.'}var intro='<p><b>Lactate:</b> '+lac.toFixed(1)+' mmol/L. '+trend+'</p>';var extra='';if(pH!==null&&!isNaN(pH)&&pH<=7.10)extra+='<h2>Lab flag</h2><p><b>pH ≤ 7.10:</b> severe acidemia. Treat the cause urgently; consider bicarbonate only in the full clinical context and per local protocol.</p>';else if(pH!==null&&!isNaN(pH)&&pH<=7.20)extra+='<h2>Lab flag</h2><p><b>pH ≤ 7.20:</b> identify the acid-base driver; do not treat base deficit in isolation.</p>';if(hgb!==null&&!isNaN(hgb)&&hgb<7)extra+='<p><b>Hemoglobin &lt;7 g/dL entered:</b> integrate bleeding, oxygen delivery, ischemic risk, and local transfusion thresholds.</p>';if(any(['tamponade','ischemia','infection','declining'])){render('Urgent cause must be excluded','red',intro+'<p>A time-sensitive diagnosis is flagged. Do not attribute the lactate solely to epinephrine or post-CPB physiology.</p>',['Escalate to CT surgery/ICU and obtain focused hemodynamic and echo assessment as appropriate.','Evaluate for hemorrhage, tamponade/obstruction, low output, regional ischemia, and infection; treat the identified source.','Trend ABG/lactate, perfusion, urine output, hemoglobin, oxygenation, and vasoactive requirements.'],extra);return}if(any(['hypotension','lowoutput','malperfusion','bleeding','hypoxemia'])){render('Possible Type A: impaired oxygen delivery','red',intro+'<p>Poor-perfusion findings are selected. Determine whether the driver is preload/bleeding, low cardiac output, hypoxemia, vasoplegia, or obstruction.</p>',['Use exam, drains/hemoglobin, rhythm, oxygenation, echo, and CO/CI/hemodynamics to identify the mechanism.','Give volume or blood only when active loss, anemia, or objective fluid responsiveness/underfilling supports it.','If not fluid responsive, target the specific mechanism: inotropy/rhythm, vasopressor support, oxygenation, or relief of obstruction.'],extra);return}if(any(['epinephrine','cpb','glucose'])){render('Possible Type B: post-CPB / adrenergic lactate','amber',intro+'<p>No poor-perfusion feature is selected and a common post-CPB driver is present. Epinephrine can elevate lactate through beta-2-mediated aerobic glycolysis even with adequate oxygen delivery.</p>',['Do not give volume solely to lower the lactate; first confirm global perfusion and fluid responsiveness.','Review epinephrine dose and clinical need; wean only if hemodynamics permit. Correct marked hyperglycemia and optimize temperature.','Trend lactate with pH/ABG, urine output, CO/CI, hemoglobin, perfusion exam, and vasoactive requirements.'],extra);return}if(any(['liver','metabolic'])){render('Possible Type B: clearance / metabolic driver','green',intro+'<p>A non-hypoxic lactate contributor is possible without selected poor-perfusion signs.</p>',['Review liver function, medications, and metabolic contributors; consider thiamine when clinically appropriate.','Continue surveillance for occult low-output or regional ischemic physiology.'],extra);return}render('Indeterminate lactate elevation','blue',intro+'<p>Lactate is a signal, not a fluid order. Early post-CPB elevation can be multifactorial, but oxygen delivery still requires a structured assessment.</p>',['Assess CO/CI, rhythm, exam, oxygenation, hemoglobin/bleeding, fluid responsiveness, and bedside echo/hemodynamics as indicated.','Review CPB course, vasoactive exposure, temperature, glucose, hepatic function, and medications.','Repeat lactate and ABG at an acuity-appropriate interval; escalate if lactate rises or perfusion worsens.'],extra)}
+byId('evaluate').addEventListener('click',evaluate);byId('clear').addEventListener('click',function(){var all=document.querySelectorAll('input');for(var i=0;i<all.length;i++){if(all[i].type==='checkbox')all[i].checked=false;else all[i].value=''}var o=byId('output');o.innerHTML='';o.className='card result';window.scrollTo({top:0,behavior:'smooth'})})
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Post-Cardiac Surgery Lactate Pathway",
+  "short_name": "Lactate Pathway",
+  "description": "A mobile clinical reference prompt for interpreting elevated lactate after cardiac surgery.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#12324f",
+  "icons": [
+    {"src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}
